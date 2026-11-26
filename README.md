@@ -36,6 +36,7 @@ Put files in `media/` and use normal markdown image syntax. The text in `[ ]` be
 | Image / GIF | `![Caption](media/shot.png)` |
 | Video with controls | `![Caption](media/clip.mp4)` |
 | Video that loops like a GIF | `![Caption](media/clip.mp4 "loop")` |
+| Audio clip (wav, mp3, ogg, m4a) | `![Caption](media/clip.wav)` |
 | YouTube | `![Caption](https://www.youtube.com/watch?v=VIDEO_ID)` |
 
 Tip: GitHub rejects files over 100 MB. Keep videos short, or use YouTube for long ones.

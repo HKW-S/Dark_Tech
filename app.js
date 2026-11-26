@@ -59,7 +59,7 @@ const tagList = (m) => (m.tags || '').split(',').map((t) => t.trim()).filter(Boo
 const fmtDate = (d) => (d ? d.replace(/-/g, '.') : '----.--.--');
 
 /* ---------- markdown setup ---------- */
-let figCount = 0;
+let figCount = 0, audioCount = 0;
 
 function youtubeId(url) {
   const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
@@ -80,15 +80,17 @@ marked.use({
       } catch { html = esc(code); }
       return `<div class="codeblock"><div class="codebar"><span>${esc(language || 'code')}</span><button type="button" data-copy>Copy</button></div><pre><code class="hljs">${html}</code></pre></div>`;
     },
-    // ![caption](file) handles images, gifs, videos and YouTube links
+    // ![caption](file) handles images, gifs, videos, audio and YouTube links
     image(href, title, text) {
-      figCount++;
       const cap = text || title || '';
-      const label = `Fig.${pad(figCount)}`;
+      const isAudio = /\.(wav|mp3|ogg|m4a|aac|flac)(\?|$)/i.test(href);
+      const label = isAudio ? `Audio.${pad(++audioCount)}` : `Fig.${pad(++figCount)}`;
       const file = href.split('/').pop();
       let media;
       const yt = youtubeId(href);
-      if (yt) {
+      if (isAudio) {
+        media = `<audio src="${esc(href)}" controls preload="metadata"></audio>`;
+      } else if (yt) {
         media = `<iframe class="yt" src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(cap || 'YouTube video')}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       } else if (/\.(mp4|webm|mov)(\?|$)/i.test(href)) {
         // Add "loop" to the caption title to make it autoplay muted like a gif:  ![Spray test](media/clip.mp4 "loop")
@@ -100,7 +102,7 @@ marked.use({
         media = `<img src="${esc(href)}" alt="${esc(cap)}" loading="lazy">`;
       }
       const capText = cap && !/^loop$/i.test(cap) ? cap : file;
-      return `<figure class="fig"><div class="frame">${media}</div><figcaption><b>${label}</b><span>${esc(capText)}</span></figcaption></figure>`;
+      return `<figure class="fig${isAudio ? ' fig-audio' : ''}"><div class="frame">${media}</div><figcaption><b>${label}</b><span>${esc(capText)}</span></figcaption></figure>`;
     },
   },
 });
@@ -187,7 +189,7 @@ function renderEntries(posts) {
     return;
   }
   $('#entries').innerHTML = posts.map((p) => {
-    figCount = 0; // figures number per post
+    figCount = 0; audioCount = 0; // figures number per post
     const m = p.meta;
     const tags = tagList(m).map(tagChip).join('');
     // If the markdown has no # heading, use the front-matter title

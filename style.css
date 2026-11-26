@@ -297,6 +297,15 @@ main, .footer { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
 .fig .frame::after { right: 6px; bottom: 6px; border-right: 2px solid var(--lime); border-bottom: 2px solid var(--lime); }
 .fig img, .fig video { width: 100%; height: auto; }
 .fig .yt { aspect-ratio: 16 / 9; width: 100%; border: 0; display: block; }
+/* Audio clips: player on a black strip with a lime waveform-style bar pattern */
+.fig-audio .frame {
+  display: flex; align-items: center; gap: 14px; padding: 14px 18px 14px 56px;
+  background:
+    repeating-linear-gradient(90deg, var(--lime) 0 2px, transparent 2px 5px) 18px 50% / 24px 18px no-repeat,
+    var(--ink);
+}
+.fig-audio .frame::before, .fig-audio .frame::after { display: none; }
+.fig-audio audio { width: 100%; height: 36px; display: block; color-scheme: dark; }
 .fig figcaption {
   font-size: 11px; display: flex; gap: 0; text-transform: uppercase; letter-spacing: .06em;
   border: var(--rule); border-top: 0;
